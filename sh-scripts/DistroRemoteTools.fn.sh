@@ -8,11 +8,9 @@
 if [ -z "$MMDAPP" ] ; then
 	set -e
 	export MMDAPP="$( cd $(dirname "$0")/../../../.. ; pwd )"
-	echo "$0: Working in: $MMDAPP"  >&2
+	echo "$0: Working in: $MMDAPP" >&2
 	[ -d "$MMDAPP/.local" ] || ( echo "⛔ ERROR: expecting '.local' directory." >&2 && exit 1 )
 fi
-
-: "${MDLT_ORIGIN:=$MMDAPP/.local}"
 
 DistroRemoteTools(){
 	local MDSC_CMD='DistroRemoteTools'
@@ -60,8 +58,8 @@ case "$0" in
 
 		if [ -z "$MDLT_ORIGIN" ] || ! type DistroRemoteContext >/dev/null 2>&1 ; then
 			. "${MDLT_ORIGIN:=$MMDAPP/.local}/myx/myx.distro-remote/sh-lib/RemoteContext.include"
+			DistroRemoteContext --run-from-detect
 		fi
-		DistroRemoteContext --run-from-detect
 
 		if [ -z "$1" ] || [ "$1" = "--help" ] ; then
 			DistroRemoteTools "${1:-"--help-syntax"}"

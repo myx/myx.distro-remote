@@ -3,12 +3,9 @@
 if [ -z "$MMDAPP" ] ; then
 	set -e
 	export MMDAPP="$( cd $(dirname "$0")/../../../.. ; pwd )"
-	echo "$0: Working in: $MMDAPP"  >&2
+	echo "$0: Working in: $MMDAPP" >&2
 	[ -d "$MMDAPP/.local" ] || ( echo "⛔ ERROR: expecting '.local' directory." >&2 && exit 1 )
-	[ -d "$MMDAPP/remote" ] || ( echo "⛔ ERROR: expecting 'remote' directory." >&2 && exit 1 )
 fi
-
-
 
 DistroRemoteConsoleRemotes(){
 	local op="$1"
@@ -162,7 +159,7 @@ DistroRemoteConsoleStartSelectedRemote(){
 	[ -z "$SSH_USER" ] || target="$SSH_USER@$SSH_HOST"
 
 	local remoteMode="${consoleMode:-remote}"
-	local remoteCommand="cd $SSH_HOME && ./DistroRemoteConsole.sh --start-$remoteMode-console"
+	local remoteCommand="cd \"$SSH_HOME\" && ./DistroRemoteConsole.sh --start-$remoteMode-console"
 
 	if [ $# -gt 0 ] ; then
 		local argument
@@ -208,7 +205,7 @@ DistroRemoteConsoleManageRemote(){
 	# One-shot: invoke DistroRemoteTools.fn.sh directly (same entry point documented for
 	# "OS default shell" use, see Help.DistroRemoteTools.help.md) - no interactive console,
 	# no --rcfile session, ssh returns as soon as the verb completes.
-	local remoteCommand="cd $SSH_HOME && bash .local/myx/myx.distro-remote/sh-scripts/DistroRemoteTools.fn.sh"
+	local remoteCommand="cd \"$SSH_HOME\" && bash .local/myx/myx.distro-remote/sh-scripts/DistroRemoteTools.fn.sh"
 	local argument
 	for argument in "$@" ; do
 		remoteCommand="$remoteCommand $( printf '%q' "$argument" )"
@@ -254,12 +251,12 @@ DistroRemoteConsole(){
 			;;
 			--start-console)
 				shift
-				Remote --start-remote-console "$@"
+				Remote --start-console "$@"
 				return 0
 			;;
 			--start-local-console)
 				shift
-				Remote --start-.local-console "$@"
+				Remote --start-local-tools-console "$@"
 				return 0
 			;;
 			--start-*-console)
@@ -343,6 +340,11 @@ DistroRemoteConsole(){
 
 case "$0" in
 	*/myx/myx.distro-remote/sh-scripts/RemoteConsole.fn.sh)
+
+		if [ -z "$MDLT_ORIGIN" ] || ! type DistroRemoteContext >/dev/null 2>&1 ; then
+			. "${MDLT_ORIGIN:=$MMDAPP/.local}/myx/myx.distro-remote/sh-lib/RemoteContext.include"
+			DistroRemoteContext --run-from-detect
+		fi
 
 		if [ -z "$1" ] || [ "$1" = "--help" ] ; then
 			. "$MDLT_ORIGIN/myx/myx.distro-remote/sh-lib/help/Help.RemoteConsole.include"
