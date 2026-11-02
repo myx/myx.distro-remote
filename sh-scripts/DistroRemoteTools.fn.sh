@@ -30,10 +30,13 @@ DistroRemoteTools(){
 			return 0
 		;;
 		--manager)
-			## The console's manager screen, started in this terminal: one shared start for the
-			## sibling consoles (F12.2, LocalTools.InternManager.include), not one copy each. The
-			## package and the app are derived from $MDSC_CMD, so a sibling adds no lines of its own.
+			## The console's manager screen: the shared start of the sibling consoles (LocalTools.InternManager.include).
 			. "$MDLT_ORIGIN/myx/myx.distro-.local/sh-lib/manager/LocalTools.InternManager.include"
+			return $?
+		;;
+		--manager-*)
+			## The manager operations of the screen this console starts, answered by .local (LocalTools.Manager.include).
+			. "$MDLT_ORIGIN/myx/myx.distro-.local/sh-lib/manager/LocalTools.Manager.include"
 			return $?
 		;;
 		--upgrade-remote-tools)
