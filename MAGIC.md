@@ -12,7 +12,6 @@ Team-owned notes for the magic-* team.
 - `project.inf` declares `Augments: developer-sdk:recommended` and its one `Provides:` line, and no `Requires:`.
 - This package's tools: `DistroRemoteTools.fn.sh`, `RemoteConsole.fn.sh`.
 - Manual: `sh-lib/help/Help.DistroRemoteTools.help.md`. Read the file rather than running `--help`.
-- `sh-lib/Help.DistroRemoteTools.help.md` — at the `sh-lib` root, without the `help/` segment — is a stale duplicate. Only the `help/` copy is referenced by code.
 - The console-level help includes, `Help.DistroRemoteConsole.include` and `HelpConsoleRemote.include`, carry no `.help.md`. Every sibling's console and dispatcher includes are the same shape, so this is the family form and not a gap.
 - Remote profiles are files: `$MMDAPP/remote/static/<name>.remote.env`. `RemoteConsole.fn.sh` lists them, and removes the file to delete a whole profile. Option reads and writes go through `--remote-config-option`, which `myx.distro-.local`'s `sh-lib/LocalTools.Config.include` implements, not this package.
 - `RemoteConsole.fn.sh` refuses to run without `$MMDAPP/remote`. `DistroLocalTools.fn.sh --install-distro-remote` creates it.
