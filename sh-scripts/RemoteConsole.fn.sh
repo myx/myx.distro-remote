@@ -164,7 +164,7 @@ DistroRemoteConsoleStartSelectedRemote(){
 	if [ $# -gt 0 ] ; then
 		local argument
 		for argument in "$@" ; do
-			remoteCommand="$remoteCommand $( printf '%q' "$argument" )"
+			printf -v remoteCommand '%s %q' "$remoteCommand" "$argument"
 		done
 	fi
 
@@ -208,7 +208,7 @@ DistroRemoteConsoleManageRemote(){
 	local remoteCommand="cd \"$SSH_HOME\" && bash .local/myx/myx.distro-remote/sh-scripts/DistroRemoteTools.fn.sh"
 	local argument
 	for argument in "$@" ; do
-		remoteCommand="$remoteCommand $( printf '%q' "$argument" )"
+		printf -v remoteCommand '%s %q' "$remoteCommand" "$argument"
 	done
 
 	if [ -n "$SSH_ARGS" ] ; then
@@ -260,9 +260,9 @@ DistroRemoteConsole(){
 				return 0
 			;;
 			--start-*-console)
-				local type=${1#--start-}; type=${type%-console}
-				local file="$MDLT_ORIGIN/myx/myx.distro-$type/sh-lib/console-$type-bashrc.rc"
-				[ "$type" != agents ] || file="$MDLT_ORIGIN/myx/myx.distro-agents/sh-lib/manager/console-agents-bashrc.rc"
+				local consoleType=${1#--start-}; consoleType=${consoleType%-console}
+				local file="$MDLT_ORIGIN/myx/myx.distro-$consoleType/sh-lib/console-$consoleType-bashrc.rc"
+				[ "$consoleType" != agents ] || file="$MDLT_ORIGIN/myx/myx.distro-agents/sh-lib/manager/console-agents-bashrc.rc"
 				[ -f "$file" ] || {
 					echo "⛔ ERROR: $1 subsystem is not installed in this workspace" >&2
 					set +e ; return 1
