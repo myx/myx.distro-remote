@@ -17,10 +17,10 @@ if ! type DistroRemoteContext >/dev/null 2>&1 ; then
 				return 0
 			fi
 			
-			local ITEM
-			for ITEM in remote .local system source deploy ; do
-				if [ -f "$MDLT_ORIGIN/myx/myx.distro-$ITEM/sh-scripts/${distroCommand%.fn.sh}.fn.sh" ] ; then
-					. "$MDLT_ORIGIN/myx/myx.distro-$ITEM/sh-scripts/${distroCommand%.fn.sh}.fn.sh"
+			local distroItem
+			for distroItem in remote .local system source deploy ; do
+				if [ -f "$MDLT_ORIGIN/myx/myx.distro-$distroItem/sh-scripts/${distroCommand%.fn.sh}.fn.sh" ] ; then
+					. "$MDLT_ORIGIN/myx/myx.distro-$distroItem/sh-scripts/${distroCommand%.fn.sh}.fn.sh"
 					return 0
 				fi
 			done
