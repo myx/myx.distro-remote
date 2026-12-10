@@ -60,12 +60,12 @@ Team-owned notes for the magic-* team.
 
 ## What is planned, and where it is written down
 
-- `DistroRemoteTools.fn.sh --manager`, with Dashboard and Manuals only on day one (`20261016-refactorings.epic.md:2641-2661`, `20261016-refactorings.sketch.md:664`, `20261026-refactorings.sketch.md:1211`). The arm exists at `DistroRemoteTools.fn.sh:32-38` and starts the shared `.local` manager include.
+- `DistroRemoteTools.fn.sh --manager`, with Dashboard and Manuals only on day one. The arm exists at `DistroRemoteTools.fn.sh:32-38` and starts the shared `.local` manager include.
 - A folders VSCode fragment, beside the tasks one, is built. `SourceTools.Make.BuildCodeWorkspaceData.include:71-75` names it, so the workspace data carries it.
 - A settings VSCode fragment was refused on 2026-10-31. This package owns no setting to contribute, and an empty include is the one the owner's section 23 resolution forbids. `myx.distro-deploy` ships one empty, and that is not a precedent to copy.
 - Wizard chunks for each tool's own configuration, `DistroRemoteTools` included, as the last step of the `--owner-setup-<domain>` work (`myx.distro.backlog.md:1435`).
-- `--install` as a bootstrap verb beside `--manage` (`keeper-myx/reference/distro-remote-install-manage-design.md`). The owner parked it: `--manage` semantics are settled and safe to build on, and the mechanism for `--install` stays open.
-- A `util.repository-myx` workspace run from a rig, "better still, `myx.distro-remote` or an extra workspace checkout on the `magic.meloscope.nz` rig" (`20261016-refactorings.epic.md:2772`, `20261016-refactorings.sketch.md:712`, `20261026-refactorings.sketch.md:1273`).
+- `--install` as a bootstrap verb beside `--manage` (`util.workspace-myx.devops/skillset/keeper-myx/reference/distro-remote-install-manage-design.md`). The owner parked it: `--manage` semantics are settled and safe to build on, and the mechanism for `--install` stays open.
+- A `util.repository-myx` workspace run from a rig, "better still, `myx.distro-remote` or an extra workspace checkout on the `magic.meloscope.nz` rig".
 - An admin reaching a client through an mdci machine "by myx.distro-remote". Three INTENT and TEST rows, all still `gap` (`mdci-server.backlog.md:1009`, `:1045`, `:1326`).
 - A console verbosity home, the four rcs unsettled, open on the owner's choice (`mdat-console.backlog.md:7186`).
 
